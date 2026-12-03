@@ -1,6 +1,7 @@
 
 import streamlit as st
 import pandas as pd
+from pathlib import Path
 
 # Configure the dashboard page
 st.set_page_config(
@@ -16,7 +17,7 @@ st.caption("Product Analysis and Business Intelligence")
 # Load cleaned dataset
 @st.cache_data
 def load_data():
-    file_path = r"e:\D_Drive\It's My Folder\Personal\Data Science_GUVI\1st Project_Flipkart\Cleaned data\flipkart_products_cleaned.csv"
+    file_path = Path(__file__).parent / "flipkart_products_cleaned.csv"
     df = pd.read_csv(file_path)
     return df
 
