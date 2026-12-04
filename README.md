@@ -2,9 +2,9 @@
 # Flipkart Product Analytics & Business Intelligence Dashboard
 
 ## Project Overview
-An end-to-end product analytics and business intelligence project using Python, Pandas, MySQL, SQL, and Streamlit to explore Flipkart product data and generate business insights.
+I developed this project to analyse Flipkart product data and understand how product prices, discounts, ratings, categories and sellers can be explored using data analytics. I used Python and Pandas for data cleaning, MySQL for storing the data, SQL for business queries, and Streamlit to build an interactive dashboard.
 
-## Objectives
+## What I Aimed to Achieve
 - Clean and transform product, category, and seller datasets.
 - Perform exploratory data analysis (EDA).
 - Store structured datasets in MySQL.
@@ -28,6 +28,7 @@ An end-to-end product analytics and business intelligence project using Python, 
 Flipkart Project/
 │
 ├── app.py
+├── Flipkart_Project_Final.ipynb
 ├── requirements.txt
 ├── flipkart_products_cleaned.csv
 ├── flipkart_categories_cleaned.csv
@@ -37,8 +38,7 @@ Flipkart Project/
 ```
 
 ## Dashboard Features
-
-The Streamlit dashboard includes six sections:
+After completing the data preparation and database work, I created a Streamlit dashboard with six sections to explore different aspects of the Flipkart product data.
 
 1. **Business Overview** – KPI cards, product preview, and key business insights.
 2. **Product Analysis** – Product records and rating-category distribution.
@@ -68,7 +68,9 @@ Additional project tables:
 - `flipkart_categories`
 - `flipkart_sellers`
 
-MySQL credentials are configured locally using Streamlit secrets. Credentials are not included in this repository.
+MySQL credentials are configured locally using Streamlit secrets and are not included in this repository. 
+
+I loaded the cleaned datasets into MySQL. The flipkart_products table is the main data source for the Streamlit dashboard, while flipkart_categories and flipkart_sellers contain additional project data.
 
 ## Installation and Execution
 
@@ -97,8 +99,6 @@ password = "YOUR_MYSQL_PASSWORD"
 database = "flipkart_analytics"
 ```
 
-Replace the password placeholder with your own local MySQL password.
-
 ### 4. Run the dashboard
 ```bash
 streamlit run app.py
@@ -112,4 +112,4 @@ streamlit run app.py
 - Project documentation
 
 ## Conclusion
-This project demonstrates an end-to-end product analytics workflow, from data preparation and SQL-based analysis to an interactive business intelligence dashboard. It helps explore product performance, brand and category trends, pricing, discounts, and seller performance.
+Working on this project gave me practical experience in handling real-world product data. I learned how to clean datasets using Pandas, perform analysis with SQL, connect MySQL with Python, and present the results through a Streamlit dashboard. This project helped me understand how different data analytics tools work together in a complete project.
