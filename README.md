@@ -33,7 +33,7 @@ Flipkart Project/
 ├── flipkart_products_cleaned.csv
 ├── flipkart_categories_cleaned.csv
 ├── flipkart_sellers_cleaned.csv
-├── flipkart_business_queries.sql
+├── flipkart_project SQL_queries.sql
 └── README.md
 ```
 
