@@ -1,118 +1,115 @@
+
 # Flipkart Product Analytics & Business Intelligence Dashboard
 
 ## Project Overview
-
-This project analyses Flipkart product listings to understand product categories, brands, pricing, discounts, customer ratings, reviews and seller listings.
-
-The project uses Python, Pandas, MySQL, SQL, Seaborn, Matplotlib and Streamlit to perform data cleaning, exploratory data analysis, business queries and interactive data exploration.
+An end-to-end product analytics and business intelligence project using Python, Pandas, MySQL, SQL, and Streamlit to explore Flipkart product data and generate business insights.
 
 ## Objectives
-
-- Understand and clean the supplied Flipkart datasets.
-- Analyse product pricing, discounts, ratings and reviews.
-- Store structured data in a MySQL database.
-- Answer business questions using SQL queries.
-- Build an interactive Streamlit dashboard.
-- Identify useful business insights through data visualisation.
+- Clean and transform product, category, and seller datasets.
+- Perform exploratory data analysis (EDA).
+- Store structured datasets in MySQL.
+- Execute SQL queries to answer business questions.
+- Build an interactive multi-page Streamlit dashboard.
+- Analyse products, categories, brands, pricing, discounts, and sellers.
 
 ## Technologies Used
-
 | Technology | Purpose |
 |---|---|
-| Python | Programming and data processing |
-| Pandas | Data loading, cleaning and analysis |
-| NumPy | Conditional data operations |
-| MySQL | Relational database and table storage |
-| SQL | Business analysis and querying |
+| Python | Data processing and application development |
+| Pandas | Data cleaning and analysis |
+| NumPy | Numerical operations |
+| MySQL | Database storage and retrieval |
+| SQL | Business queries and analysis |
 | Streamlit | Interactive dashboard |
-| Seaborn and Matplotlib | Exploratory data visualisation |
-| Jupyter Notebook | Data analysis and documentation |
-| GitHub | Project version control and sharing |
+| Matplotlib / Seaborn | Data visualisation |
 
-## Datasets
+## Project Structure
+```text
+Flipkart Project/
+│
+├── app.py
+├── requirements.txt
+├── flipkart_products_cleaned.csv
+├── flipkart_categories_cleaned.csv
+├── flipkart_sellers_cleaned.csv
+├── flipkart_business_queries.sql
+└── README.md
+```
 
-The project uses three cleaned datasets:
+## Dashboard Features
 
-| Dataset | Description |
-|---|---|
-| `flipkart_products_cleaned.csv` | Product details, pricing, discounts, ratings and reviews |
-| `flipkart_categories_cleaned.csv` | Category and subcategory information |
-| `flipkart_sellers_cleaned.csv` | Seller listing information |
+The Streamlit dashboard includes six sections:
 
-## Project Workflow
+1. **Business Overview** – KPI cards, product preview, and key business insights.
+2. **Product Analysis** – Product records and rating-category distribution.
+3. **Category & Brand Analysis** – Category distribution, top brands, and average ratings.
+4. **Pricing & Discount Analysis** – Retail prices, discount prices, and discount distribution.
+5. **Seller Analysis** – Seller-wise product counts, ratings, and discounts.
+6. **SQL Query Results** – Interactive execution and display of SQL business queries.
 
-### Phase 1: Data Understanding
+### Dynamic Filters
+- Category
+- Sub-category
+- Brand
+- Seller
+- Minimum rating
+- Discount price range
+- Discount percentage range
 
-- Loaded datasets using Pandas.
-- Examined dataset shape, columns and data types.
-- Identified missing values, duplicates and inconsistencies.
-- Explored relationships among product attributes.
+The dashboard retrieves product records from MySQL and supports filtered data downloads.
 
-### Phase 2: Data Cleaning and Preprocessing
+## MySQL Database
 
-- Handled missing retail prices and ratings using subcategory-wise medians.
-- Recalculated discount amount, discount percentage and price difference.
-- Created rating categories and discount ranges.
-- Standardised text and column names.
-- Validated and exported cleaned datasets.
+Database name: `flipkart_analytics`
 
-### Phase 3: Database Design and SQL Table Creation
+Main dashboard table: `flipkart_products`
 
-- Created a MySQL database named `flipkart_analytics`.
-- Created product, category and seller tables.
-- Imported cleaned datasets into MySQL.
-- Verified imported record counts.
+Additional project tables:
+- `flipkart_categories`
+- `flipkart_sellers`
 
-### Phase 4: SQL Analysis
+MySQL credentials are configured locally using Streamlit secrets. Credentials are not included in this repository.
 
-- Performed aggregate analysis using `COUNT`, `AVG`, `MIN` and `MAX`.
-- Used `WHERE`, `GROUP BY`, `ORDER BY` and `HAVING`.
-- Applied subqueries and `UNION ALL`.
-- Created a seller-summary view and performed a `JOIN`.
-- Answered 15 business questions.
+## Installation and Execution
 
-### Phase 5: Streamlit Dashboard
+### 1. Clone the repository
+```bash
+git clone https://github.com/niketshinde-tech/Flipkart-Product-Analysis.git
+cd Flipkart-Product-Analysis
+```
 
-- Developed an interactive dashboard.
-- Added category, brand, rating and discount filters.
-- Displayed KPI metrics and product records.
-- Created product analysis charts.
-- Added filtered product CSV download functionality.
-
-### Phase 6: Visualisation and Business Insights
-
-- Created exploratory charts using Seaborn and Matplotlib.
-- Analysed category, brand, discount, rating and seller-listing patterns.
-- Interpreted findings to support business understanding.
-
-## Key Dashboard Features
-
-- Dynamic product filtering.
-- KPI cards.
-- Product data preview.
-- Products by category chart.
-- Top brands chart.
-- Average rating by category chart.
-- Download filtered product data as CSV.
-
-## SQL Files
-
-The SQL business queries are provided in:
-
-`Flipkart Project SQL_Queries.sql`
-
-The script contains the business queries and seller-summary view developed for the project.
-
-## How to Run the Streamlit Dashboard
-
-**Step 1: Clone or download this repository.**
-
-**Step 2: Install the required libraries.**
-
+### 2. Install dependencies
 ```bash
 pip install -r requirements.txt
+```
 
-**Step 3: Run the application.**
+### 3. Configure MySQL
+Create the database and import the project tables into MySQL.
 
+Create `.streamlit/secrets.toml` locally:
+
+```toml
+[mysql]
+host = "127.0.0.1"
+port = 3306
+user = "root"
+password = "YOUR_MYSQL_PASSWORD"
+database = "flipkart_analytics"
+```
+
+Replace the password placeholder with your own local MySQL password.
+
+### 4. Run the dashboard
 ```bash
-python -m streamlit run app.py
+streamlit run app.py
+```
+
+## Deliverables
+- Cleaned datasets
+- Exploratory data analysis notebook
+- MySQL database and SQL business queries
+- Interactive multi-page Streamlit dashboard
+- Project documentation
+
+## Conclusion
+This project demonstrates an end-to-end product analytics workflow, from data preparation and SQL-based analysis to an interactive business intelligence dashboard. It helps explore product performance, brand and category trends, pricing, discounts, and seller performance.
